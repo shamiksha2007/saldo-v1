@@ -1,0 +1,5 @@
+{
+  "name": "Saldo Financial Dashboard",
+  "description": "A comprehensive financial tracking application that helps users manage their budget, track expenses, set financial goals, and gain insights into their spending habits. It includes a dashboard, wallet, goals tracker, and a financial calendar.",
+  "requestFramePermissions": []
+}
