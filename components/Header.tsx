@@ -1,5 +1,6 @@
+
 import React from 'react';
-import { Page, NavigationFunction } from '../types';
+import { Page, NavigationFunction, Profile } from '../types';
 import Logo from './Logo';
 import Icon from './Icon';
 
@@ -12,6 +13,7 @@ interface HeaderProps {
   navigateTo: NavigationFunction;
   toggleDarkMode: () => void;
   activePage: Page;
+  profile?: Profile | null;
 }
 
 const navLinks: NavLink[] = [
@@ -23,7 +25,9 @@ const navLinks: NavLink[] = [
   { page: Page.Profile, label: 'Profile' },
 ];
 
-const Header: React.FC<HeaderProps> = ({ navigateTo, toggleDarkMode, activePage }) => {
+const Header: React.FC<HeaderProps> = ({ navigateTo, toggleDarkMode, activePage, profile }) => {
+  const avatarUrl = profile?.avatar_url || `https://i.pravatar.cc/150?u=${profile?.id}`;
+  
   return (
     <header className="sticky top-0 z-10 w-full border-b border-solid border-border-light bg-background-light/80 backdrop-blur-sm dark:bg-background-dark/80 dark:border-border-dark">
       <div className="container mx-auto flex items-center justify-between whitespace-nowrap px-4 py-3">
@@ -50,7 +54,7 @@ const Header: React.FC<HeaderProps> = ({ navigateTo, toggleDarkMode, activePage 
           <button onClick={toggleDarkMode} className="flex h-10 w-10 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-gray-200 text-text-dark-grey dark:bg-gray-700 dark:text-gray-300">
             <Icon name="dark_mode" className="text-xl" />
           </button>
-          <button onClick={() => navigateTo(Page.Profile)} className="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" style={{ backgroundImage: `url("https://picsum.photos/id/64/200/200")` }}></button>
+          <button onClick={() => navigateTo(Page.Profile)} className="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" style={{ backgroundImage: `url("${avatarUrl}")` }}></button>
         </div>
       </div>
     </header>
